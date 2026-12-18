@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Tasks</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { darkMode: 'class' }
+</script>
+<style>
+  @keyframes sway { 0%,100% { transform: rotate(2deg); } 50% { transform: rotate(-2deg); } }
+  .lamp-wrap { animation: sway 4s ease-in-out infinite; transform-origin: top center; }
+  .lamp-wire { background: repeating-linear-gradient(180deg, #b45309 0 6px, #f59e0b 6px 12px); transition: height .25s ease; }
+  .lamp-wrap.pulling .lamp-wire { height: 122px !important; }
+  .lamp-shade { clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); }
+  .dark .lamp-bulb { box-shadow: 0 0 28px 10px rgba(253,224,71,.75), 0 0 70px 30px rgba(245,158,11,.35); }
+  input { -webkit-text-fill-color: #0f172a; }
+  .dark input { -webkit-text-fill-color: #ffffff; }
+  input[readonly] { -webkit-text-fill-color: #075985; }
+  .dark input[readonly] { -webkit-text-fill-color: #7dd3fc; }
+</style>
+</head>
+<body class="min-h-screen px-3 sm:px-[18px] pt-20 sm:pt-9 pb-[50px] overflow-x-hidden text-slate-800 bg-gradient-to-br from-sky-100 via-sky-50 to-sky-200 dark:from-slate-900 dark:via-[#1e3a5f] dark:to-sky-600 dark:text-slate-200 transition-colors duration-500">
+
+<!-- Hanging lamp with pull wire -->
+<div id="lamp" title="Pull the lamp wire" class="lamp-wrap fixed top-0 right-4 sm:right-[42px] scale-90 sm:scale-100 z-50 flex flex-col items-center cursor-pointer select-none">
+  <div class="lamp-wire w-[3px] h-[92px] rounded"></div>
+  <div class="lamp-shade w-16 h-[34px] -mt-[2px] rounded bg-gradient-to-b from-slate-700 to-slate-900 dark:from-amber-500 dark:to-amber-700"></div>
+  <div class="lamp-bulb w-[22px] h-[22px] rounded-full -mt-[6px] bg-slate-300 border-2 border-slate-400 dark:bg-amber-200 dark:border-amber-500 transition-all duration-500"></div>
+</div>
+
+<div class="text-center mb-8">
+  <pre class="inline-block text-left font-mono text-[13px] sm:text-base leading-[1.55] bg-slate-900 text-slate-200 px-5 sm:px-[26px] py-5 rounded-[14px] shadow-[0_12px_30px_rgba(0,0,0,.3)] overflow-x-auto max-w-full whitespace-pre-wrap break-words sm:whitespace-pre"><span class="text-slate-500 italic">// JavaScript Tasks</span>
+<span class="text-purple-400">const</span> <span class="text-sky-400">tasks</span> = [
+  <span class="text-green-300">"1. Age to Days Converter"</span>,
+  <span class="text-green-300">"2. Hours to Seconds Converter"</span>,
+  <span class="text-green-300">"3. Find the Next Number in an Array"</span>,
+  <span class="text-green-300">"3. Find the Next Number"</span>,
+  <span class="text-green-300">"4. Capitalise First Letter of Name"</span>,
+  <span class="text-green-300">"5. BMI Calculator"</span>,
+  <span class="text-green-300">"6. First and Last Element of a Random Array"</span>,
+  <span class="text-green-300">"7. Addition of Two Text Boxes"</span>
+];</pre>
+</div>
+
+<div class="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-[22px]">
+
+  <div class="bg-white dark:bg-slate-800 rounded-2xl px-4 sm:px-6 pt-5 sm:pt-6 pb-5 shadow-[0_12px_30px_rgba(0,0,0,.28)] border-t-[5px] border-sky-500">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">1. Age to Days Converter</h2>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter Age (in years) <input type="number" id="age" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Result <input type="text" id="ageResult" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+  </div>
+
+  <div class="bg-white dark:bg-slate-800 rounded-2xl px-4 sm:px-6 pt-5 sm:pt-6 pb-5 shadow-[0_12px_30px_rgba(0,0,0,.28)] border-t-[5px] border-sky-500">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">2. Hours to Seconds Converter</h2>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter Hours <input type="number" id="hours" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Result <input type="text" id="hoursResult" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+  </div>
+
+  <div class="bg-white dark:bg-slate-800 rounded-2xl px-4 sm:px-6 pt-5 sm:pt-6 pb-5 shadow-[0_12px_30px_rgba(0,0,0,.28)] border-t-[5px] border-sky-500">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">3. Find the Next Number in an Array</h2>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter Array (comma separated) <input type="text" id="arrayInput" placeholder="e.g. 10,20,30,40" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter Number <input type="number" id="arrayNumber" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Result <input type="text" id="nextArrayResult" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+  </div>
+
+  <div class="bg-white dark:bg-slate-800 rounded-2xl px-4 sm:px-6 pt-5 sm:pt-6 pb-5 shadow-[0_12px_30px_rgba(0,0,0,.28)] border-t-[5px] border-sky-500">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">3. Find the Next Number</h2>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter a Single Value <input type="number" step="any" id="singleValue" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Result <input type="text" id="nextNumberResult" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+  </div>
+
+  <div class="bg-white dark:bg-slate-800 rounded-2xl px-4 sm:px-6 pt-5 sm:pt-6 pb-5 shadow-[0_12px_30px_rgba(0,0,0,.28)] border-t-[5px] border-sky-500">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">4. Capitalise First Letter of Name</h2>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter Your Name (in lowercase) <input type="text" id="nameInput" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Result <input type="text" id="nameResult" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+  </div>
+
+  <div class="bg-white dark:bg-slate-800 rounded-2xl px-4 sm:px-6 pt-5 sm:pt-6 pb-5 shadow-[0_12px_30px_rgba(0,0,0,.28)] border-t-[5px] border-sky-500">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">5. BMI Calculator</h2>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter Weight (kg) <input type="number" step="any" id="weight" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter Height (m) <input type="number" step="any" id="height" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Result <input type="text" id="bmiResult" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+  </div>
+
+  <div class="bg-white dark:bg-slate-800 rounded-2xl px-4 sm:px-6 pt-5 sm:pt-6 pb-5 shadow-[0_12px_30px_rgba(0,0,0,.28)] border-t-[5px] border-sky-500">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">6. First and Last Element of a Random Array</h2>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Array <input type="text" id="randomArrayResult" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">First Element <input type="text" id="firstElement" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Last Element <input type="text" id="lastElement" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+    <div class="my-3"><button onclick="randomArray()" class="w-full sm:w-auto px-5 py-2.5 text-[15px] font-semibold text-white bg-gradient-to-br from-sky-600 to-sky-500 border-none rounded-[9px] shadow-[0_5px_14px_rgba(2,132,199,.35)] cursor-pointer transition hover:-translate-y-0.5">Generate New Array</button></div>
+  </div>
+
+  <div class="bg-white dark:bg-slate-800 rounded-2xl px-4 sm:px-6 pt-5 sm:pt-6 pb-5 shadow-[0_12px_30px_rgba(0,0,0,.28)] border-t-[5px] border-sky-500">
+    <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-4">7. Addition of Two Text Boxes</h2>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter First Number <input type="text" id="firstNumber" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Enter Second Number <input type="text" id="secondNumber" class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] text-slate-900 dark:text-white caret-sky-600 bg-white dark:bg-slate-900 border-[1.5px] border-slate-300 dark:border-slate-700 rounded-[9px] outline-none focus:border-sky-500 focus:ring-[3px] focus:ring-sky-500/20"></div>
+    <div class="my-3 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1.5 sm:gap-2.5 text-[15px]">Result <input type="text" id="additionResult" readonly class="w-full sm:w-auto flex-1 min-w-0 px-3 py-2.5 text-[15px] font-semibold text-sky-800 dark:text-sky-300 bg-sky-100 dark:bg-sky-950 border-[1.5px] border-sky-300 dark:border-sky-700 rounded-[9px] outline-none"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
